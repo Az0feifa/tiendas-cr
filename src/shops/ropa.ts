@@ -13,7 +13,7 @@ const mk = (p: P): Product => ({
 });
 
 const products: Product[] = [
-  mk({ slug: 'camiseta-personalizada', img: f('c-camiseta-personalizada'), img2: f('c-estampado'), name: 'Camiseta personalizada', brand: 'Hecho a tu medida', short: 'Con tu diseño, foto o logo', main: 'personalizados', para: ['unisex', 'dama', 'caballero'], tipo: 'Camisetas', ocasion: ['regalo', 'empresa', 'diario'],
+  mk({ slug: 'camiseta-personalizada', img: f('c-camiseta-personalizada', 1), img2: f('c-estampado'), name: 'Camiseta personalizada', brand: 'Hecho a tu medida', short: 'Con tu diseño, foto o logo', main: 'personalizados', para: ['unisex', 'dama', 'caballero'], tipo: 'Camisetas', ocasion: ['regalo', 'empresa', 'diario'],
     options: [{ label: '1 unidad', price: 9500 }, { label: 'Paquete de 6', price: 49900 }, { label: 'Paquete de 12', price: 89900, compareAt: 114000 }], custom: true,
     specs: [['Técnica', 'Sublimación o vinil textil, según tu diseño'], ['Tela', 'Poliéster con tacto de algodón, no destiñe'], ['Tallas', 'Niño 2 a adulto XXL'], ['Entrega', '3 a 5 días hábiles']],
     description: 'Tu diseño, frase o logo impreso a todo color. Ideal para cumpleaños, eventos, equipos o tu negocio.', ideal: 'Regalos, eventos y empresas', tags: ['top'], collections: ['personalizados', 'mas-vendidos'], stock: 99 }),
