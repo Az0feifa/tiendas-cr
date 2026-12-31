@@ -85,7 +85,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
               <span class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" aria-hidden="true"></span>
               <span class="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8 lg:p-9">
                 <span class="display logo block text-[clamp(1.4rem,2.2vw,2rem)] opacity-80">{s.logo}</span>
-                <span class="display mt-2 block text-[clamp(1.9rem,2.5vw,3rem)] leading-none hyphens-auto">{s.rubro}</span>
+                <span class={`display mt-2 block leading-none ${s.rubro.split(' ').some((w) => w.length > 11) ? 'text-[clamp(1.6rem,1.8vw,2.4rem)]' : 'text-[clamp(1.9rem,2.6vw,3.1rem)]'}`}>{s.rubro}</span>
                 <span class="mt-3 block max-w-[24ch] text-[17px] leading-snug text-alabaster/85">{s.gancho}</span>
                 <span class="ver-abajo mt-5 w-fit rounded-full bg-alabaster px-5 py-2.5 text-[15px] font-semibold text-espresso">Ver demo</span>
               </span>

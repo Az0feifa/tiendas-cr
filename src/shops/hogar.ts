@@ -65,7 +65,7 @@ const products: Product[] = [
 const pick = (c: string) => products.filter((p) => p.collections.includes(c)).slice(0, 4).map((p) => [p.name, `/producto/${p.slug}/`] as [string, string]);
 
 export const hogar: Shop & { products: Product[] } = {
-  slug: 'hogar', rubro: 'Muebles y electrodomésticos', gancho: 'Catálogo con cuotas, apartado y entrega en casa.',
+  slug: 'hogar', rubro: 'Muebles y línea blanca', gancho: 'Muebles y electrodomésticos con cuotas y apartado.',
   waText: 'Hola, vi tu web de demo de tienda de muebles y electrodomésticos y quisiera una igual para mi negocio.',
   layout: 'hogar',
   name: 'Casa Nido', logo: 'casa nido', tagline: 'Muebles y electrodomésticos para su hogar',
