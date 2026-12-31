@@ -101,9 +101,9 @@ const icons = ['card', 'truck', 'shield'];
       <a href={u(t.h)} class="group relative block aspect-[3/4] overflow-hidden rounded-[22px]" data-reveal="clip" style={`--d:${i * 110}ms`}>
         <img src={imgUrl(t.img, 800, 1066)} srcset={srcset(t.img, 1.33)} sizes="(min-width:1024px) 25vw, 50vw" alt="" loading="lazy" class="h-full w-full object-cover transition duration-[1600ms] ease-[var(--ease-silk)] group-hover:scale-[1.07]" />
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/50"></div>
-        <div class="absolute inset-x-0 top-0 p-5 text-alabaster sm:p-6"><h3 class="display text-3xl sm:text-4xl">{t.t}</h3></div>
+        <div class="absolute inset-x-0 top-0 p-5 text-alabaster sm:p-6"><h3 class="display text-2xl break-words hyphens-auto sm:text-4xl">{t.t}</h3></div>
         <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-alabaster sm:p-6">
-          <p class="max-w-[22ch] text-[15px] leading-snug text-alabaster/90">{t.d}</p>
+          <p class="min-w-0 max-w-[22ch] text-[14px] leading-snug text-alabaster/90 sm:text-[15px]">{t.d}</p>
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-alabaster text-espresso transition duration-500 group-hover:rotate-[-45deg] group-hover:bg-oxblood group-hover:text-alabaster" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>

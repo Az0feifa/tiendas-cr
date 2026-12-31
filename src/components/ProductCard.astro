@@ -10,7 +10,7 @@ const addData = JSON.stringify({ slug: x.slug, name: x.name, brand: x.brand, opt
 const fdata = Object.fromEntries(Object.entries(x.facets).map(([k, v]) => [`data-f-${k}`, v.join('|')]));
 const samePrice = x.options.every((z) => z.price === o.price);
 ---
-<article class="card group relative flex flex-col"
+<article class="card @container group relative flex flex-col"
   data-product
   data-name={`${x.name} ${x.brand} ${x.line} ${Object.values(x.facets).flat().join(' ')}`.toLowerCase()}
   {...fdata}
@@ -32,16 +32,16 @@ const samePrice = x.options.every((z) => z.price === o.price);
         : <button class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" data-add={addData} aria-label={`Agregar ${x.name} ${o.label} al carrito`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>}
     </div>
   </div>
-  <div class="mt-4 flex items-start justify-between gap-3">
-    <div>
+  <div class="mt-4 flex flex-col gap-1.5 @[19rem]:flex-row @[19rem]:items-start @[19rem]:justify-between @[19rem]:gap-3">
+    <div class="min-w-0">
       <p class="text-[13px] text-stone">{x.brand}</p>
-      <h3 class="display mt-0.5 text-xl leading-tight"><a href={`${base}/producto/${x.slug}/`} class="link-u">{x.name}</a></h3>
+      <h3 class="display mt-0.5 text-xl leading-tight break-words hyphens-auto"><a href={`${base}/producto/${x.slug}/`} class="link-u">{x.name}</a></h3>
       <p class="mt-1 text-[13px] text-stone">{x.line}</p>
     </div>
-    <p class="shrink-0 text-right text-[15px]">
-      {!samePrice && <span class="block text-[12px] text-stone">desde</span>}
-      <span class="font-medium">{fmt(minPrice(x))}</span>
-      {o.compareAt && <s class="block text-[12px] text-stone">{fmt(o.compareAt)}</s>}
+    <p class="shrink-0 text-[15px] @[19rem]:text-right">
+      {!samePrice && <span class="mr-1 text-[12px] text-stone @[19rem]:mr-0 @[19rem]:block">desde</span>}
+      <span class="font-medium whitespace-nowrap">{fmt(minPrice(x))}</span>
+      {o.compareAt && <s class="ml-2 whitespace-nowrap text-[12px] text-stone @[19rem]:ml-0 @[19rem]:block">{fmt(o.compareAt)}</s>}
     </p>
   </div>
 </article>
