@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#2a1f17;color:#fbf7f2;font-family:Manrope,sans-serif;position:relative}
+.ph{position:absolute;top:0;height:630px;width:330px;background-size:cover;background-position:center}
+.l{left:0;background-image:url(https://images.pexels.com/photos/7546276/pexels-photo-7546276.jpeg?auto=compress&cs=tinysrgb&w=700&h=1260&fit=crop)}
+.r{right:0;background-image:url(https://images.pexels.com/photos/7018400/pexels-photo-7018400.jpeg?auto=compress&cs=tinysrgb&w=700&h=1260&fit=crop)}
+.l::after,.r::after{content:"";position:absolute;inset:0}
+.l::after{background:linear-gradient(90deg,rgba(42,31,23,.15),#2a1f17 98%)}
+.r::after{background:linear-gradient(270deg,rgba(42,31,23,.15),#2a1f17 98%)}
+.c{position:absolute;left:285px;width:630px;top:0;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.mark{width:84px;height:84px;border-radius:24px;background:#c9332b;display:grid;place-items:center;margin-bottom:22px}
+.logo{font-family:Figtree;font-weight:800;font-size:44px;letter-spacing:-1.5px;line-height:1}
+.h{font-family:Figtree;font-weight:800;font-size:64px;line-height:1.02;letter-spacing:-2px;margin-top:26px}
+.h em{font-style:normal;color:#f0b960}
+.s{margin-top:22px;font-size:22px;font-weight:500;color:rgba(251,247,242,.82)}
+.chips{margin-top:28px;display:flex;gap:10px;justify-content:center}
+.chip{border:1.5px solid rgba(251,247,242,.35);border-radius:999px;padding:9px 18px;font-size:18px;font-weight:700}
+.chip.a{background:#f0b960;color:#2a1f17;border-color:#f0b960}
+</style></head><body>
+<div class="ph l"></div><div class="ph r"></div>
+<div class="c">
+  <div class="mark"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fbf7f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+  <div class="logo">casa nido</div>
+  <div class="h">Todo para su casa,<br><em>en cuotas</em></div>
+  <div class="s">Muebles y electrodomésticos con entrega y armado</div>
+  <div class="chips"><span class="chip a">Prima desde 10%</span><span class="chip">Pague por quincena</span></div>
+</div>
+</body></html>
