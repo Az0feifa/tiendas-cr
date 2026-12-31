@@ -47,6 +47,8 @@ export interface Shop {
   name: string;
   logo: string;
   tagline: string;
+  /** Vista previa al compartir: imagen en public/og/ (1200x630), título y texto cortos para la portada. */
+  share?: { img: string; title: string; text: string; alt: string };
   description: string;
   noun: { one: string; many: string };
   theme: Record<string, string>;

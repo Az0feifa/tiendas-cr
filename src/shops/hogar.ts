@@ -69,6 +69,7 @@ export const hogar: Shop & { products: Product[] } = {
   waText: 'Hola, vi tu web de demo de tienda de muebles y electrodomésticos y quisiera una igual para mi negocio.',
   layout: 'hogar',
   name: 'Casa Nido', logo: 'casa nido', tagline: 'Muebles y electrodomésticos para su hogar',
+  share: { img: 'hogar.jpg', title: 'Casa Nido · Muebles y línea blanca en cuotas', text: 'Vea precios, calcule su cuota y pida por WhatsApp. Entrega con armado.', alt: 'Casa Nido: todo para su casa, en cuotas' },
   description: 'Tienda de demostración de muebles y electrodomésticos en Costa Rica: catálogo por ambientes, calculadora de cuotas, apartado, crédito directo, carrito y entrega con armado en casa.',
   noun: { one: 'producto', many: 'productos' },
   theme: { '--logo-ls': '-0.03em', '--logo-w': '800', '--color-alabaster': '#fbf7f2', '--color-porcelain': '#f1e9df', '--color-espresso': '#2a1f17', '--color-oxblood': '#c9332b', '--color-oxblood-deep': '#7e1c17', '--color-champagne': '#f0b960', '--color-stone': '#7a6d61', '--color-mist': '#e6dccf', '--f-display': '"Figtree Variable", ui-sans-serif, system-ui, sans-serif', '--f-sans': '"Manrope Variable", ui-sans-serif, system-ui, sans-serif', '--display-ls': '-0.035em', '--display-w': '800' },
