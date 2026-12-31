@@ -2,12 +2,13 @@ import { perfumeria } from './perfumeria';
 import { repuestos } from './repuestos';
 import { tecnologia } from './tecnologia';
 import { ropa } from './ropa';
+import { hogar } from './hogar';
 import type { Shop, Product } from './types';
 export type { Shop, Product } from './types';
 
 export type FullShop = Shop & { products: Product[] };
 // Para sumar un negocio: crear su archivo y agregarlo aquí. Las rutas salen solas.
-export const shops: FullShop[] = [repuestos, tecnologia, ropa, perfumeria];
+export const shops: FullShop[] = [repuestos, tecnologia, ropa, hogar, perfumeria];
 export const ROOT = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const shopPaths = () => shops.map((s) => ({ params: { tienda: s.slug }, props: { s } }));
 

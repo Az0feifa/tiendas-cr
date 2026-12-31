@@ -28,7 +28,18 @@ export interface Collection { slug: string; title: string; blurb: string; banner
 export interface Tile { t: string; d: string; h: string; img: Img }
 export interface QuizStep { k: string; q: string; o: [string, string][] }
 
+/** Contenido extra de la portada de muebles y electrodomésticos (diseño "hogar") */
+export interface Hogar {
+  credit: { title: string; text: string; rate: number; terms: number[]; downs: number[]; min: number; max: number; start: number; step: number; note: string; apartado: string };
+  steps: { title: string; items: [string, string][] };
+  rooms: { title: string; text: string };
+  visit: { title: string; text: string; img: Img; alt: string; items: [string, string][] };
+}
+
 export interface Shop {
+  /** Diseño de la portada; sin valor usa el clásico */
+  layout?: 'hogar';
+  hogar?: Hogar;
   slug: string;
   rubro: string;          // nombre del tipo de negocio en la portada
   gancho: string;         // frase corta en la portada

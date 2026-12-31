@@ -1,0 +1,303 @@
+---
+// Portada de muebles y electrodomésticos: otra diagramación y jerarquía (crédito primero, compra por ambiente, visita a la tienda).
+import ProductCard from './ProductCard.astro';
+import Icon from './Icon.astro';
+import { bySlug, qvData, minPrice, ROOT, waShop, type FullShop } from '../shops';
+import { imgUrl, srcset, fmt } from '../lib/img';
+interface Props { s: FullShop }
+const { s } = Astro.props;
+const h = s.hogar!;
+const c = h.credit;
+const u = (p: string) => (p.startsWith('#') ? p : `${ROOT}/${s.slug}${p}`);
+const top = s.top.slugs.map((x) => bySlug(s, x));
+const [lead, ...rest] = top;
+const fresh = s.fresh.slugs.map((x) => bySlug(s, x));
+const look = s.look.points.map(([slug, x, y]) => ({ p: bySlug(s, slug), x, y }));
+const lookTotal = look.reduce((t, { p }) => t + minPrice(p), 0);
+const quiz = JSON.stringify(s.products.map((p) => ({ slug: p.slug, name: p.name, brand: p.brand, line: p.line, facets: p.facets, img: p.img, price: minPrice(p) })));
+const icons = ['card', 'truck', 'shield'];
+---
+<section data-hero class="relative overflow-hidden bg-espresso pb-6 pt-36 text-alabaster lg:pt-44">
+  <div class="container-x grid items-end gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+    <div>
+      <h1 class="display text-[clamp(3rem,7vw,7rem)] leading-[0.92]">
+        {s.hero.lines.map((l, i) => <span class="line-mask"><span style={`--i:${i}`}>{l}</span></span>)}
+      </h1>
+      <div class="fade-late mt-8 max-w-xl">
+        <p class="text-lg leading-relaxed text-alabaster/75">{s.hero.sub}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={u(s.hero.cta[1])} class="btn bg-oxblood text-alabaster hover:bg-champagne hover:text-espresso">{s.hero.cta[0]}</a>
+          <a href={waShop(s)} target="_blank" rel="noopener" class="btn-line-light"><Icon name="whatsapp" class="h-5 w-5" />Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <form id="cuota" class="fade-late rounded-[28px] bg-alabaster p-6 text-espresso shadow-[0_40px_80px_-40px_rgb(0_0_0/.7)] sm:p-8" data-rate={c.rate} aria-labelledby="h-cuota" onsubmit="return false">
+      <h2 id="h-cuota" class="display text-3xl">{c.title}</h2>
+      <p class="mt-2 text-[15px] text-stone">{c.text}</p>
+      <label for="cq-monto" class="mt-6 flex items-baseline justify-between gap-4 text-sm">
+        <span>Precio del producto</span><output id="cq-monto-v" class="display text-2xl" for="cq-monto">{fmt(c.start)}</output>
+      </label>
+      <input id="cq-monto" type="range" min={c.min} max={c.max} step={c.step} value={c.start} class="mt-3 w-full accent-oxblood" />
+      <fieldset class="mt-5">
+        <legend class="text-sm">Prima</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {c.downs.map((d, i) => (
+            <label class="cursor-pointer"><input type="radio" name="cq-prima" value={d} checked={i === 0} class="peer sr-only" /><span class="block rounded-full border border-mist px-4 py-2 text-sm transition peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-alabaster peer-focus-visible:outline-2 peer-focus-visible:outline-oxblood">{d}%</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="mt-4">
+        <legend class="text-sm">Plazo</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {c.terms.map((t, i) => (
+            <label class="cursor-pointer"><input type="radio" name="cq-plazo" value={t} checked={i === 1} class="peer sr-only" /><span class="block rounded-full border border-mist px-4 py-2 text-sm transition peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-alabaster peer-focus-visible:outline-2 peer-focus-visible:outline-oxblood">{t} meses</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="mt-6 grid grid-cols-2 gap-3 border-t border-mist pt-5" aria-live="polite">
+        <div><p class="text-sm text-stone">Por quincena</p><p id="cq-q" class="display text-4xl text-oxblood">—</p></div>
+        <div><p class="text-sm text-stone">Prima</p><p id="cq-p" class="display text-2xl">—</p><p class="mt-1 text-[13px] text-stone">{c.apartado} <span id="cq-a">—</span></p></div>
+      </div>
+      <p class="mt-4 text-[13px] leading-snug text-stone">{c.note}</p>
+    </form>
+  </div>
+
+  <div class="container-x mt-12">
+    <div class="relative h-[52svh] min-h-[320px] overflow-hidden rounded-[28px]">
+      <div data-parallax="0.12" class="absolute inset-x-0 -top-[14%] h-[128%] will-change-transform">
+        <img class="hero-img h-full w-full object-cover" src={imgUrl(s.hero.img, 1800, 900)} srcset={srcset(s.hero.img, 0.5)} sizes="100vw" alt={s.hero.alt} fetchpriority="high" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+      <dl class="fade-late absolute inset-x-4 bottom-4 flex flex-wrap gap-2 sm:inset-x-6 sm:bottom-6">
+        {s.hero.stats.map(([t, d]) => <div class="rounded-full bg-alabaster/95 px-4 py-2 text-sm text-espresso backdrop-blur"><dt class="inline text-stone">{t}:</dt> <dd class="inline font-semibold">{d}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bg-oxblood text-alabaster" aria-labelledby="h-pasos">
+  <div class="container-x grid gap-10 py-16 lg:grid-cols-[0.8fr_2fr] lg:items-center lg:py-20">
+    <h2 id="h-pasos" data-reveal class="display text-4xl sm:text-5xl">{h.steps.title}</h2>
+    <ol class="grid gap-8 sm:grid-cols-3">
+      {h.steps.items.map(([t, d], i) => (
+        <li data-reveal style={`--d:${i * 120}ms`} class="border-t border-alabaster/30 pt-5">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-alabaster font-display text-xl font-extrabold text-oxblood">{i + 1}</span>
+          <p class="display mt-4 text-2xl">{t}</p>
+          <p class="mt-2 leading-relaxed text-alabaster/85">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="container-x pt-24" aria-labelledby="h-amb">
+  <div class="grid gap-4 sm:grid-cols-2 sm:items-end">
+    <h2 id="h-amb" data-reveal class="display text-5xl sm:text-6xl">{h.rooms.title}</h2>
+    <p data-reveal class="max-w-md text-lg text-stone sm:justify-self-end">{h.rooms.text}</p>
+  </div>
+  <div class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    {s.editorial.tiles.map((t, i) => (
+      <a href={u(t.h)} class="group relative block aspect-[3/4] overflow-hidden rounded-[22px]" data-reveal="clip" style={`--d:${i * 110}ms`}>
+        <img src={imgUrl(t.img, 800, 1066)} srcset={srcset(t.img, 1.33)} sizes="(min-width:1024px) 25vw, 50vw" alt="" loading="lazy" class="h-full w-full object-cover transition duration-[1600ms] ease-[var(--ease-silk)] group-hover:scale-[1.07]" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/50"></div>
+        <div class="absolute inset-x-0 top-0 p-5 text-alabaster sm:p-6"><h3 class="display text-3xl sm:text-4xl">{t.t}</h3></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-alabaster sm:p-6">
+          <p class="max-w-[22ch] text-[15px] leading-snug text-alabaster/90">{t.d}</p>
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-alabaster text-espresso transition duration-500 group-hover:rotate-[-45deg] group-hover:bg-oxblood group-hover:text-alabaster" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<div class="mt-24 overflow-hidden bg-porcelain py-6" aria-label="Lo que encuentra en la tienda">
+  <div class="marquee display gap-12 whitespace-nowrap pl-12 text-3xl text-espresso/80 sm:text-4xl">
+    {[...s.marquee, ...s.marquee].map((n) => <span class="flex items-center gap-12">{n}<span class="h-2 w-2 rounded-full bg-oxblood" aria-hidden="true"></span></span>)}
+  </div>
+</div>
+
+<section class="container-x pt-24" aria-labelledby="h-top">
+  <div class="flex items-end justify-between gap-4">
+    <h2 id="h-top" data-reveal class="display text-5xl sm:text-6xl">{s.top.title}</h2>
+    <a href={u('/colecciones/mas-vendidos/')} data-reveal class="link-u hidden text-[15px] sm:inline">{s.top.link}</a>
+  </div>
+  <div class="mt-12 grid gap-x-4 gap-y-12 lg:grid-cols-[1.15fr_1fr] lg:gap-x-8">
+    <div data-reveal class="rounded-[28px] bg-porcelain p-4 sm:p-6">
+      <p class="mb-4 inline-block rounded-full bg-oxblood px-4 py-1.5 text-sm font-semibold text-alabaster">El favorito de la tienda</p>
+      <ProductCard shop={s} product={lead} vt eager />
+      <p class="mt-4 text-[15px] text-stone">Desde {fmt(minPrice(lead))} de contado, o con prima del 10% y cuotas por quincena.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-12">
+      {rest.map((p, i) => <div data-reveal style={`--d:${i * 90}ms`}><ProductCard shop={s} product={p} vt /></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="pt-28" aria-labelledby="h-look">
+  <div class="container-x">
+    <div class="relative overflow-hidden rounded-[28px]" data-reveal="clip">
+      <div class="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/9]">
+        <img src={imgUrl(s.look.img, 1800, 1012)} srcset={srcset(s.look.img, 0.5625)} sizes="100vw" alt={s.look.alt} loading="lazy" class="h-full w-full object-cover" />
+        {look.map(({ p, x, y }) => (
+          <button class="hotspot absolute grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-alabaster text-espresso shadow-lg transition hover:scale-110" style={`left:${x}%;top:${y}%`} data-quickview={qvData(s, p)} aria-label={`Ver ${p.name}`}>
+            <span class="h-2.5 w-2.5 rounded-full bg-oxblood"></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="relative z-10 -mt-24 ml-auto max-w-md rounded-[24px] bg-alabaster p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0/.45)] sm:mr-8 sm:p-8" data-reveal>
+      <h2 id="h-look" class="display text-4xl">{s.look.title}</h2>
+      <p class="mt-3 leading-relaxed text-espresso/75">{s.look.text}</p>
+      <ul class="mt-6 divide-y divide-mist border-y border-mist">
+        {look.map(({ p }) => (
+          <li><button class="flex w-full items-center justify-between gap-4 py-3.5 text-left" data-quickview={qvData(s, p)}><span class="display text-xl">{p.name}</span><span>{fmt(minPrice(p))}</span></button></li>
+        ))}
+      </ul>
+      <p class="mt-4 flex items-baseline justify-between text-[15px]"><span class="text-stone">Todo junto, desde</span><span class="display text-2xl">{fmt(lookTotal)}</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="container-x grid gap-6 pt-24 lg:grid-cols-[1.4fr_1fr]" aria-labelledby="h-of">
+  <div>
+    <h2 id="h-of" data-reveal class="display text-5xl sm:text-6xl">{s.trust.title}</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      {s.trust.items.map(([t, d], i) => (
+        <div data-reveal style={`--d:${i * 100}ms`} class="rounded-[22px] border border-mist bg-white p-6">
+          <Icon name={icons[i] ?? 'shield'} class="h-7 w-7 text-oxblood" />
+          <p class="display mt-5 text-2xl">{t}</p>
+          <p class="mt-2 text-[15px] leading-relaxed text-espresso/75">{d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div data-reveal="clip" class="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[28px] bg-espresso p-8 text-alabaster sm:p-10">
+    <img src={imgUrl(s.trust.img, 900, 1100)} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-45" />
+    <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+    <div class="relative">
+      <h2 class="display text-5xl">{s.promo.title}</h2>
+      <p class="mt-4 max-w-md text-alabaster/85">{s.promo.text}</p>
+      <a href={waShop(s, 'Quiero apartar un producto.')} target="_blank" rel="noopener" class="btn mt-8 bg-[#25D366] text-[#06281a] hover:bg-alabaster"><Icon name="whatsapp" class="h-5 w-5" />{s.promo.cta}</a>
+    </div>
+  </div>
+</section>
+
+<section id={s.quiz.id} class="relative mt-28 overflow-hidden bg-espresso text-alabaster" aria-labelledby="h-quiz">
+  <div class="absolute inset-x-0 -top-[25%] h-[150%]" data-parallax="-0.08"><img src={imgUrl(s.editorial.tiles[1].img, 1600)} alt="" loading="lazy" class="h-full w-full object-cover opacity-20" /></div>
+  <div class="container-x relative py-24 text-center lg:py-28">
+    <div data-reveal class="mx-auto max-w-2xl">
+      <h2 id="h-quiz" class="display text-5xl sm:text-6xl">{s.quiz.title}</h2>
+      <p class="mx-auto mt-5 max-w-lg text-lg text-alabaster/75">{s.quiz.text}</p>
+    </div>
+    <form id="quiz" class="mx-auto mt-10 max-w-3xl rounded-[28px] bg-alabaster/[0.07] p-6 text-left ring-1 ring-alabaster/15 backdrop-blur-md sm:p-10" data-items={quiz} data-keys={JSON.stringify(s.quiz.steps.map((x) => x.k))}>
+      {s.quiz.steps.map((st, i) => (
+        <fieldset class="quiz-step" data-step={i} hidden={i > 0}>
+          <legend class="text-sm text-alabaster/60">Pregunta {i + 1} de {s.quiz.steps.length}</legend>
+          <p class="display mt-2 text-3xl sm:text-4xl">{st.q}</p>
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            {st.o.map(([v, l]) => (
+              <label class="cursor-pointer">
+                <input type="radio" name={st.k} value={v} class="peer sr-only" />
+                <span class="block rounded-full border border-alabaster/35 px-5 py-3 transition peer-checked:border-alabaster peer-checked:bg-alabaster peer-checked:text-espresso peer-focus-visible:outline-2 peer-focus-visible:outline-champagne hover:border-alabaster">{l}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div id="quiz-result" hidden>
+        <p class="text-sm text-alabaster/60">Le recomendamos</p>
+        <div id="quiz-cards" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+        <button type="button" id="quiz-reset" class="mt-6 text-sm underline underline-offset-4">Empezar de nuevo</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="pt-28" aria-labelledby="h-new">
+  <div class="container-x flex items-end justify-between gap-4">
+    <h2 id="h-new" data-reveal class="display text-5xl sm:text-6xl">{s.fresh.title}</h2>
+    <div class="hidden gap-2 sm:flex">
+      <button class="grid h-12 w-12 place-items-center rounded-full border border-espresso/30 transition hover:bg-espresso hover:text-alabaster" data-scroll="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" class="h-5 w-5 rotate-180" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="grid h-12 w-12 place-items-center rounded-full border border-espresso/30 transition hover:bg-espresso hover:text-alabaster" data-scroll="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div id="rail" class="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:gap-6 lg:px-12">
+    {fresh.map((p) => <div class="w-[72%] shrink-0 snap-start sm:w-[42%] lg:w-[23%]"><ProductCard shop={s} product={p} vt /></div>)}
+  </div>
+</section>
+
+<section class="container-x pt-24" aria-labelledby="h-visit">
+  <div class="grid overflow-hidden rounded-[28px] bg-porcelain lg:grid-cols-2">
+    <div class="relative min-h-[300px]" data-reveal="clip">
+      <img src={imgUrl(h.visit.img, 1100, 900)} srcset={srcset(h.visit.img, 0.82)} sizes="(min-width:1024px) 50vw, 100vw" alt={h.visit.alt} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+    </div>
+    <div class="p-8 sm:p-12">
+      <h2 id="h-visit" data-reveal class="display text-5xl">{h.visit.title}</h2>
+      <p data-reveal class="mt-4 max-w-md text-lg text-espresso/75">{h.visit.text}</p>
+      <dl class="mt-8 space-y-5">
+        {h.visit.items.map(([t, d], i) => (
+          <div data-reveal style={`--d:${i * 90}ms`} class="grid gap-1 border-t border-mist pt-4 sm:grid-cols-[130px_1fr]"><dt class="font-semibold">{t}</dt><dd class="text-espresso/80">{d}</dd></div>
+        ))}
+      </dl>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={waShop(s)} target="_blank" rel="noopener" class="btn bg-[#25D366] text-[#06281a] hover:bg-espresso hover:text-alabaster"><Icon name="whatsapp" class="h-5 w-5" />Escribir por WhatsApp</a>
+        <a href={u('/contacto/')} class="btn-line">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-x grid gap-16 pt-28 lg:grid-cols-[1fr_1.2fr]" aria-label="Opiniones y preguntas frecuentes">
+  <div>
+    <h2 data-reveal class="display text-5xl">Lo que dicen al estrenar</h2>
+    <p data-reveal class="mt-3 text-sm text-stone">Reseñas de ejemplo para la demostración.</p>
+    <div class="mt-8 space-y-4">
+      {s.reviews.map((r, i) => (
+        <figure data-reveal style={`--d:${i * 110}ms`} class="rounded-[22px] bg-white p-6 ring-1 ring-mist">
+          <p class="text-oxblood" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote class="mt-3 text-lg leading-snug">“{r.text}”</blockquote>
+          <figcaption class="mt-4 text-sm text-stone">{r.name}, {r.place}. Compró {r.product}.</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <div>
+    <h2 data-reveal class="display text-5xl">Preguntas frecuentes</h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {s.faqs.slice(0, 6).map((q) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-lg">{q.q}<span class="plus text-2xl font-light transition duration-500">+</span></summary>
+          <p class="mt-3 leading-relaxed text-espresso/75">{q.a}</p>
+        </details>
+      ))}
+    </div>
+    <a href={u('/preguntas-frecuentes/')} class="link-u mt-6 inline-block text-[15px]">Ver todas las preguntas</a>
+  </div>
+</section>
+
+<script>
+  import { fmt } from '../scripts/cart';
+  document.addEventListener('astro:page-load', () => {
+    const f = document.getElementById('cuota') as HTMLFormElement | null;
+    if (!f) return;
+    const r = Number(f.dataset.rate);
+    const monto = f.querySelector<HTMLInputElement>('#cq-monto')!;
+    const calc = () => {
+      const m = Number(monto.value);
+      const prima = Number((f.querySelector('input[name="cq-prima"]:checked') as HTMLInputElement).value) / 100;
+      const n = Number((f.querySelector('input[name="cq-plazo"]:checked') as HTMLInputElement).value);
+      const fin = m * (1 - prima);
+      const mes = fin * r / (1 - (1 + r) ** -n);
+      document.getElementById('cq-monto-v')!.textContent = fmt(m);
+      document.getElementById('cq-q')!.textContent = fmt(Math.round(mes / 2 / 100) * 100);
+      document.getElementById('cq-p')!.textContent = fmt(Math.round(m * prima));
+      document.getElementById('cq-a')!.textContent = fmt(Math.round(m * 0.1));
+    };
+    f.addEventListener('input', calc);
+    f.addEventListener('change', calc);
+    calc();
+  });
+</script>

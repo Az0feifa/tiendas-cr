@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import HomeHogar from '../../components/HomeHogar.astro';
 import { shopPaths, bySlug, qvData, minPrice, ROOT, type FullShop } from '../../shops';
 import { imgUrl, srcset, fmt } from '../../lib/img';
 export const getStaticPaths = shopPaths;
@@ -13,6 +14,7 @@ const quiz = JSON.stringify(s.products.map((p) => ({ slug: p.slug, name: p.name,
 const spans = ['md:col-span-5 md:row-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-7'];
 ---
 <Base shop={s} hero>
+  {s.layout === 'hogar' ? <HomeHogar s={s} /> : (<Fragment>
   <section data-hero class="relative grid min-h-[100svh] overflow-hidden bg-espresso text-alabaster lg:grid-cols-[1.05fr_1fr]">
     <div class="relative order-1 h-[62svh] overflow-hidden lg:order-2 lg:h-auto">
       <div data-parallax="0.18" class="absolute inset-x-0 -top-[12%] h-[124%] will-change-transform">
@@ -192,6 +194,8 @@ const spans = ['md:col-span-5 md:row-span-2', 'md:col-span-4', 'md:col-span-3', 
       <a href={u('/preguntas-frecuentes/')} class="link-u mt-6 inline-block text-[15px]">Ver todas las preguntas</a>
     </div>
   </section>
+
+  </Fragment>)}
 
   <script>
     import { fmt, thumb, esc } from '../../scripts/cart';
