@@ -137,7 +137,7 @@ const icons = ['card', 'truck', 'shield'];
 </section>
 
 <section class="pt-28" aria-labelledby="h-look">
-  <div class="container-x">
+  <div class="container-x relative">
     <div class="relative overflow-hidden rounded-[28px]" data-reveal="clip">
       <div class="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/9]">
         <img src={imgUrl(s.look.img, 1800, 1012)} srcset={srcset(s.look.img, 0.5625)} sizes="100vw" alt={s.look.alt} loading="lazy" class="h-full w-full object-cover" />
@@ -148,7 +148,7 @@ const icons = ['card', 'truck', 'shield'];
         ))}
       </div>
     </div>
-    <div class="relative z-10 -mt-24 ml-auto max-w-md rounded-[24px] bg-alabaster p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0/.45)] sm:mr-8 sm:p-8" data-reveal>
+    <div class="relative z-10 mx-3 -mt-20 rounded-[24px] bg-alabaster p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0/.45)] sm:mx-8 sm:p-8 lg:absolute lg:right-20 lg:top-8 lg:m-0 lg:w-[400px]" data-reveal>
       <h2 id="h-look" class="display text-4xl">{s.look.title}</h2>
       <p class="mt-3 leading-relaxed text-espresso/75">{s.look.text}</p>
       <ul class="mt-6 divide-y divide-mist border-y border-mist">
@@ -180,7 +180,7 @@ const icons = ['card', 'truck', 'shield'];
     <div class="relative">
       <h2 class="display text-5xl">{s.promo.title}</h2>
       <p class="mt-4 max-w-md text-alabaster/85">{s.promo.text}</p>
-      <a href={waShop(s, 'Quiero apartar un producto.')} target="_blank" rel="noopener" class="btn mt-8 bg-[#25D366] text-[#06281a] hover:bg-alabaster"><Icon name="whatsapp" class="h-5 w-5" />{s.promo.cta}</a>
+      <a href={waShop(s)} target="_blank" rel="noopener" class="btn mt-8 bg-[#25D366] text-[#06281a] hover:bg-alabaster"><Icon name="whatsapp" class="h-5 w-5" />{s.promo.cta}</a>
     </div>
   </div>
 </section>
