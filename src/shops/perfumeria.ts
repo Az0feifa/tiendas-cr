@@ -30,7 +30,7 @@ export const perfumeria: Shop & { products: Product[] } = {
   waText: 'Hola, vi tu web de demo de perfumería y quisiera una igual para mi negocio.',
   name: store.name, logo: 'VELORA', tagline: store.tagline, description: store.description,
   noun: { one: 'perfume', many: 'fragancias' },
-  theme: {},
+  theme: { '--color-alabaster': '#f6f4f1', '--color-porcelain': '#ece7e0', '--color-espresso': '#231a15', '--color-oxblood': '#6e1f2a', '--color-oxblood-deep': '#4a1219', '--color-champagne': '#c8b28e', '--color-stone': '#7d736b', '--color-mist': '#ddd6cd', '--f-display': '"Bodoni Moda Variable", "Didot", Georgia, serif', '--f-sans': '"Jost Variable", "Futura", ui-sans-serif, system-ui, sans-serif', '--display-w': '400', '--display-ls': '-0.02em', '--display-tt': 'none' },
   phoneDisplay: store.phoneDisplay, email: store.email, address: store.address, city: store.city, region: store.region, postal: store.postal, geo: store.geo, hours: store.hours,
   freeShippingFrom: 50000, maxPrice: 90000,
   announce: ['Envío gratis desde ₡50 000 a todo Costa Rica', 'Paga con tarjeta, SINPE Móvil o en cuotas BAC'],
