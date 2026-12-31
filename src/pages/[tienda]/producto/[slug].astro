@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
-import { shops, minPrice, maxPrice, waShop, ROOT, type FullShop, type Product } from '../../../shops';
+import { shops, minPrice, maxPrice, waShop, ROOT, customText, type FullShop, type Product } from '../../../shops';
 import { imgUrl, srcset, fmt } from '../../../lib/img';
 export function getStaticPaths() {
   return shops.flatMap((s) => s.products.map((p) => ({ params: { tienda: s.slug, slug: p.slug }, props: { s, p } })));
@@ -22,7 +22,7 @@ const ld = {
 const o0 = p.options[0];
 const third = s.products.find((x) => x.slug !== p.slug && x.main === p.main)?.img ?? s.hero.img;
 const gallery = [p.img, p.img2, third];
-const stockMsg = p.custom ? 'Se hace a tu pedido. Te enviamos una prueba antes de imprimir.' : p.stock > 5 ? 'Disponible, sale hoy si pides antes de las 2 p. m.' : `Quedan ${p.stock} unidades`;
+const stockMsg = p.custom ? customText(s).stock : p.stock > 5 ? 'Disponible, sale hoy si pides antes de las 2 p. m.' : `Quedan ${p.stock} unidades`;
 ---
 <Base shop={s} title={`${p.name} ${p.brand}`} description={`${p.name} de ${p.brand}. ${p.description} Desde ${fmt(minPrice(p))}.`} breadcrumbs={[{ name: col.title, href: `/colecciones/${col.slug}/` }, { name: p.name, href: `/producto/${p.slug}/` }]} jsonld={ld}>
   <section class="container-x pt-6">
@@ -61,7 +61,7 @@ const stockMsg = p.custom ? 'Se hace a tu pedido. Te enviamos una prueba antes d
         {p.custom && (
           <div class="mt-8 rounded-2xl border border-mist bg-white p-5">
             <label for="custom" class="text-sm font-medium">{s.product.customLabel ?? 'Texto para personalizar'}</label>
-            <input id="custom" maxlength="60" class="field mt-2" placeholder="Ej.: Feliz cumpleaños, mamá" />
+            <input id="custom" maxlength="140" class="field mt-2" placeholder={customText(s).placeholder} />
             <p class="mt-2 text-[13px] leading-relaxed text-stone">{s.product.customHint}</p>
           </div>
         )}

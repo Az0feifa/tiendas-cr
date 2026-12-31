@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { shopPaths, waShop, ROOT, type FullShop } from '../../shops';
+import { shopPaths, waShop, ROOT, customText, type FullShop } from '../../shops';
 export const getStaticPaths = shopPaths;
 const { s } = Astro.props as { s: FullShop };
 const base = `${ROOT}/${s.slug}`;
@@ -16,7 +16,7 @@ const hasCustom = s.products.some((p) => p.custom);
       <ol class="mt-3 list-decimal space-y-1 pl-5 text-stone">
         <li>Llega un correo de confirmación con el detalle del pedido y la factura electrónica.</li>
         <li>La tienda recibe el aviso del pedido en su celular.</li>
-        {hasCustom && <li>Si pediste algo personalizado, te escriben por WhatsApp para recibir tu foto o logo y mandarte la prueba.</li>}
+        {hasCustom && <li>{customText(s).thanks}</li>}
         <li>Te escriben por WhatsApp con el número de guía cuando sale el paquete.</li>
       </ol>
     </div>

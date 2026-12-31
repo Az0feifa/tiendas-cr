@@ -1,5 +1,5 @@
 ---
-import { minPrice, qvData, ROOT, type FullShop, type Product } from '../shops';
+import { minPrice, qvData, ROOT, type FullShop, type Product, customText } from '../shops';
 import { fmt, imgUrl, srcset } from '../lib/img';
 interface Props { shop: FullShop; product: Product; vt?: boolean; eager?: boolean }
 const { shop: s, product: x, vt = false, eager = false } = Astro.props;
@@ -23,12 +23,12 @@ const samePrice = x.options.every((z) => z.price === o.price);
     <div class="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5 text-[12px] font-medium">
       {onSale && <span class="rounded-full bg-oxblood px-3 py-1 text-alabaster">Oferta</span>}
       {x.tags.includes('nuevo') && <span class="rounded-full bg-alabaster/90 px-3 py-1 text-espresso backdrop-blur">Nuevo</span>}
-      {x.custom && <span class="rounded-full bg-champagne px-3 py-1 text-espresso">Personalizable</span>}
+      {x.custom && <span class="rounded-full bg-champagne px-3 py-1 text-espresso">{customText(s).badge}</span>}
     </div>
     <div class="card-actions absolute inset-x-3 bottom-3 flex gap-2">
       <button class="flex-1 rounded-full bg-alabaster/95 px-3 py-2.5 text-[13px] font-medium text-espresso backdrop-blur transition hover:bg-espresso hover:text-alabaster" data-quickview={qvData(s, x)}>Vista rápida</button>
       {x.custom
-        ? <a href={`${base}/producto/${x.slug}/`} class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" aria-label={`Personalizar ${x.name}`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></a>
+        ? <a href={`${base}/producto/${x.slug}/`} class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" aria-label={`${customText(s).cta} ${x.name}`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></a>
         : <button class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" data-add={addData} aria-label={`Agregar ${x.name} ${o.label} al carrito`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>}
     </div>
   </div>

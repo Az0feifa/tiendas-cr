@@ -79,7 +79,9 @@ export interface Shop {
   collections: Collection[];
   filters: { key: string; title: string }[];
   catalog: { title: string; sub: string; img: Img; search: string };
-  product: { optionLabel: string; trust: [string, string][]; details: [string, string][]; specsTitle: string; related: string; ask: string; customLabel?: string; customHint?: string };
+  product: { optionLabel: string; trust: [string, string][]; details: [string, string][]; specsTitle: string; related: string; ask: string; customLabel?: string; customHint?: string;
+    /** Textos de productos que se hacen a pedido; sin valor usa los de personalizados */
+    customText?: { badge: string; stock: string; placeholder: string; quick: string; cta: string; thanks: string } };
   shipping: { methods: [string, string, number][]; changes: string; warranty: [string, string] };
   wholesale: { nav: string; title: string; intro: string; items: [string, string][]; form: string; question: string; placeholder: string };
   payments: string[];

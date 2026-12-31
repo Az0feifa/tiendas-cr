@@ -62,7 +62,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
         .ver { transform: translateY(14px) scale(.94); transition: transform .5s var(--ease-silk); }
         .panel:hover .velo, .panel:focus-visible .velo { opacity: 1; }
         .panel:hover .ver, .panel:focus-visible .ver { transform: none; }
-        .panel:hover, .panel:focus-visible { flex-grow: 1.35; }
+        
       }
       @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
     </style>
@@ -78,9 +78,9 @@ const ld = { '@context': 'https://schema.org', '@graph': [
             <a href={ventas} target="_blank" rel="noopener" class="btn bg-black text-white hover:bg-black/75">Quiero una así</a>
           </div>
         </div>
-        <nav class="flex flex-1 flex-col lg:flex-row" aria-label="Tiendas de muestra">
+        <nav class="grid flex-1 sm:grid-cols-2 lg:grid-cols-4" aria-label="Tiendas de muestra">
           {shops.map((s, i) => (
-            <a href={`${ROOT}/${s.slug}/`} style={`${themeStyle(s)};--i:${i}`} class="panel group relative block min-h-[260px] flex-1 overflow-hidden bg-espresso text-alabaster focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-champagne sm:min-h-[300px]">
+            <a href={`${ROOT}/${s.slug}/`} style={`${themeStyle(s)};--i:${i}`} class="panel group relative block min-h-[260px] overflow-hidden lg:min-h-[44svh] bg-espresso text-alabaster focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-champagne sm:min-h-[300px]">
               <span class="foto absolute inset-0" aria-hidden="true"><img src={imgUrl(s.hero.img, 900, 1200)} srcset={srcset(s.hero.img, 1.33)} sizes="(min-width:64rem) 25vw, 100vw" alt="" class="h-full w-full object-cover opacity-55" loading={i < 2 ? 'eager' : 'lazy'} /></span>
               <span class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" aria-hidden="true"></span>
               <span class="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8 lg:p-9">
@@ -92,6 +92,11 @@ const ld = { '@context': 'https://schema.org', '@graph': [
               <span class="velo absolute inset-0 z-20 place-items-center"><span class="ver rounded-full bg-white px-9 py-4 text-[20px] font-extrabold tracking-tight text-black">Ver demo</span></span>
             </a>
           ))}
+          <a href={ventas} target="_blank" rel="noopener" class="group relative flex min-h-[260px] flex-col justify-end bg-black p-6 text-white sm:p-8 lg:min-h-[44svh] lg:p-9">
+            <span class="display block text-[clamp(1.9rem,2.6vw,3.1rem)] leading-none">¿Tu negocio es otro?</span>
+            <span class="mt-3 block max-w-[24ch] text-[17px] leading-snug text-white/80">La armamos para cualquier rubro: servicios, ferretería, panadería, lo que vendas.</span>
+            <span class="mt-5 w-fit rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-black transition group-hover:bg-white/80">Escribime por WhatsApp</span>
+          </a>
         </nav>
       </section>
 

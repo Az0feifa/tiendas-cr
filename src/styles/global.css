@@ -7,6 +7,8 @@
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/figtree";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/nunito";
 
 @theme {
   --font-display: var(--f-display, "Bodoni Moda Variable", "Didot", "Bodoni 72", Georgia, serif);

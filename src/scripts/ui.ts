@@ -62,9 +62,9 @@ function quickView(data: any) {
       <p class="mt-4 leading-relaxed text-espresso/80">${esc(data.desc)}</p>
       <ul class="mt-4 space-y-1 text-sm">${specs}</ul>
       ${data.options.length > 1 ? `<p class="mt-6 text-sm">${esc(data.label)}</p><div class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="${esc(data.label)}">${opts}</div>` : `<div class="hidden">${opts}</div>`}
-      ${data.custom ? `<p class="mt-5 rounded-xl bg-porcelain p-3 text-sm">Este producto se personaliza. En la ficha puedes escribir el texto o nombre que quieres.</p>` : ''}
+      ${data.custom ? `<p class="mt-5 rounded-xl bg-porcelain p-3 text-sm">${esc(data.ct?.quick ?? '')}</p>` : ''}
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        ${data.custom ? `<a href="${base()}/producto/${data.slug}/" class="btn-solid flex-1">Personalizar</a>` : `<button class="btn-solid flex-1" data-qv-add>Agregar al carrito</button><a href="${base()}/producto/${data.slug}/" class="btn-line flex-1">Ver detalles</a>`}
+        ${data.custom ? `<a href="${base()}/producto/${data.slug}/" class="btn-solid flex-1">${esc(data.ct?.cta ?? 'Personalizar')}</a>` : `<button class="btn-solid flex-1" data-qv-add>Agregar al carrito</button><a href="${base()}/producto/${data.slug}/" class="btn-line flex-1">Ver detalles</a>`}
       </div>
     </div>`;
   dlg.querySelectorAll<HTMLInputElement>('input[name=qv-opt]').forEach((r) => r.addEventListener('change', () => { $('[data-qv-price]', dlg)!.textContent = fmt(+r.dataset.price!); }));
