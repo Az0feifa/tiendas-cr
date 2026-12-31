@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Página no encontrada</title><link rel="icon" href={`${root}/favicon.svg`} type="image/svg+xml" /></head>
+<body class="grid min-h-screen place-items-center p-6 text-center">
+  <div>
+    <h1 class="display text-6xl">No encontramos esa página</h1>
+    <p class="mt-4 text-stone">Puede que el enlace haya cambiado.</p>
+    <a href={`${root}/`} class="btn-solid mt-8">Ver las demos</a>
+  </div>
+</body></html>

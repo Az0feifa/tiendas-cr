@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { shopPaths, ROOT, type FullShop } from '../../../shops';
+import { imgUrl } from '../../../lib/img';
+export const getStaticPaths = shopPaths;
+const { s } = Astro.props as { s: FullShop };
+const base = `${ROOT}/${s.slug}`;
+---
+<Base shop={s} title="Colecciones" description={`Colecciones de ${s.name}: ${s.collections.map((c) => c.title.toLowerCase()).join(', ')}.`} breadcrumbs={[{ name: 'Colecciones', href: '/colecciones/' }]}>
+  <section class="container-x pt-10">
+    <h1 class="display text-5xl">Colecciones</h1>
+    <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+      {s.collections.map((c) => {
+        const n = s.products.filter((p) => p.collections.includes(c.slug)).length;
+        return (
+          <a href={`${base}/colecciones/${c.slug}/`} class="group block">
+            <div class="aspect-[4/3] overflow-hidden"><img src={imgUrl(c.banner, 900, 675)} alt="" loading="lazy" class="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-105" /></div>
+            <div class="pt-4"><h2 class="display text-3xl">{c.title}</h2><p class="text-sm text-stone">{c.blurb} · {n} productos</p></div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</Base>

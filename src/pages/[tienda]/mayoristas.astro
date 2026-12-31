@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shopPaths, type FullShop } from '../../shops';
+export const getStaticPaths = shopPaths;
+const { s } = Astro.props as { s: FullShop };
+const w = s.wholesale;
+const provincias = ['San José', 'Alajuela', 'Cartago', 'Heredia', 'Guanacaste', 'Puntarenas', 'Limón'];
+---
+<Base shop={s} title={w.title} description={`${w.intro} ${s.name}, envíos a todo Costa Rica.`} breadcrumbs={[{ name: w.nav, href: '/mayoristas/' }]}>
+  <section class="container-x pt-10">
+    <h1 class="display text-5xl">{w.title}</h1>
+    <div class="mt-8 grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="text-lg text-stone">{w.intro}</p>
+        <ul class="mt-6 space-y-3">
+          {w.items.map(([b, t]) => <li class="rounded-xl border border-mist bg-white p-4"><strong>{b}</strong> {t}</li>)}
+        </ul>
+      </div>
+      <form id="wf" class="grid gap-4 rounded-2xl border border-mist bg-white p-6 sm:grid-cols-2">
+        <h2 class="display text-3xl sm:col-span-2">{w.form}</h2>
+        <label class="text-sm">Nombre<input required class="field mt-1" autocomplete="name" /></label>
+        <label class="text-sm">Celular<input required type="tel" class="field mt-1" autocomplete="tel" /></label>
+        <label class="text-sm">Correo<input type="email" class="field mt-1" autocomplete="email" /></label>
+        <label class="text-sm">Provincia<select class="field mt-1">{provincias.map((p) => <option>{p}</option>)}</select></label>
+        <label class="text-sm sm:col-span-2">{w.question}<textarea rows="3" class="field mt-1" placeholder={w.placeholder}></textarea></label>
+        <button class="btn-solid sm:col-span-2 sm:justify-self-start">Enviar solicitud</button>
+        <p id="wf-ok" class="hidden text-sm text-green-700 sm:col-span-2" role="status">Formulario de demostración: la solicitud no se envió.</p>
+      </form>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const f = document.getElementById('wf') as HTMLFormElement | null;
+      if (!f) return;
+      f.addEventListener('submit', (e) => { e.preventDefault(); if (!f.reportValidity()) return; f.reset(); document.getElementById('wf-ok')!.classList.remove('hidden'); });
+    });
+  </script>
+</Base>

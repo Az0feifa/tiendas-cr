@@ -1,0 +1,47 @@
+---
+import { minPrice, qvData, ROOT, type FullShop, type Product } from '../shops';
+import { fmt, imgUrl, srcset } from '../lib/img';
+interface Props { shop: FullShop; product: Product; vt?: boolean; eager?: boolean }
+const { shop: s, product: x, vt = false, eager = false } = Astro.props;
+const base = `${ROOT}/${s.slug}`;
+const o = x.options[0];
+const onSale = x.options.some((z) => z.compareAt);
+const addData = JSON.stringify({ slug: x.slug, name: x.name, brand: x.brand, opt: o.label, price: o.price, img: x.img });
+const fdata = Object.fromEntries(Object.entries(x.facets).map(([k, v]) => [`data-f-${k}`, v.join('|')]));
+const samePrice = x.options.every((z) => z.price === o.price);
+---
+<article class="card group relative flex flex-col"
+  data-product
+  data-name={`${x.name} ${x.brand} ${x.line} ${Object.values(x.facets).flat().join(' ')}`.toLowerCase()}
+  {...fdata}
+  data-price={minPrice(x)} data-new={x.tags.includes('nuevo') ? 1 : 0} data-top={x.tags.includes('top') ? 1 : 0}>
+  <div class="card-media relative aspect-[4/5] overflow-hidden rounded-[2px] bg-porcelain">
+    <a href={`${base}/producto/${x.slug}/`} aria-label={x.name} class="block h-full w-full">
+      <img class="img-a absolute inset-0 h-full w-full object-cover" src={imgUrl(x.img, 700, 875)} srcset={srcset(x.img, 1.25)} sizes="(min-width:1024px) 25vw, 50vw" alt={x.name} loading={eager ? 'eager' : 'lazy'} decoding="async" transition:name={vt ? `img-${x.slug}` : undefined} />
+      <img class="img-b absolute inset-0 h-full w-full object-cover" src={imgUrl(x.img2, 700, 875)} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+    </a>
+    <div class="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5 text-[12px] font-medium">
+      {onSale && <span class="rounded-full bg-oxblood px-3 py-1 text-alabaster">Oferta</span>}
+      {x.tags.includes('nuevo') && <span class="rounded-full bg-alabaster/90 px-3 py-1 text-espresso backdrop-blur">Nuevo</span>}
+      {x.custom && <span class="rounded-full bg-champagne px-3 py-1 text-espresso">Personalizable</span>}
+    </div>
+    <div class="card-actions absolute inset-x-3 bottom-3 flex gap-2">
+      <button class="flex-1 rounded-full bg-alabaster/95 px-3 py-2.5 text-[13px] font-medium text-espresso backdrop-blur transition hover:bg-espresso hover:text-alabaster" data-quickview={qvData(s, x)}>Vista rápida</button>
+      {x.custom
+        ? <a href={`${base}/producto/${x.slug}/`} class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" aria-label={`Personalizar ${x.name}`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></a>
+        : <button class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-espresso text-alabaster transition hover:bg-oxblood" data-add={addData} aria-label={`Agregar ${x.name} ${o.label} al carrito`}><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>}
+    </div>
+  </div>
+  <div class="mt-4 flex items-start justify-between gap-3">
+    <div>
+      <p class="text-[13px] text-stone">{x.brand}</p>
+      <h3 class="display mt-0.5 text-xl leading-tight"><a href={`${base}/producto/${x.slug}/`} class="link-u">{x.name}</a></h3>
+      <p class="mt-1 text-[13px] text-stone">{x.line}</p>
+    </div>
+    <p class="shrink-0 text-right text-[15px]">
+      {!samePrice && <span class="block text-[12px] text-stone">desde</span>}
+      <span class="font-medium">{fmt(minPrice(x))}</span>
+      {o.compareAt && <s class="block text-[12px] text-stone">{fmt(o.compareAt)}</s>}
+    </p>
+  </div>
+</article>

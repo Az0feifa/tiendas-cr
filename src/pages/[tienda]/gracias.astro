@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shopPaths, waShop, ROOT, type FullShop } from '../../shops';
+export const getStaticPaths = shopPaths;
+const { s } = Astro.props as { s: FullShop };
+const base = `${ROOT}/${s.slug}`;
+const hasCustom = s.products.some((p) => p.custom);
+---
+<Base shop={s} title="Pedido confirmado" description="Confirmación de pedido de demostración.">
+  <section class="container-x max-w-2xl pt-16 text-center">
+    <p>Pedido de demostración</p>
+    <h1 class="display mt-3 text-5xl">¡Gracias por tu compra!</h1>
+    <p id="info" class="mt-4 text-stone">Tu pedido quedó registrado.</p>
+    <div class="mt-8 rounded-2xl border border-mist bg-white p-6 text-left text-sm">
+      <p class="font-semibold">Qué pasaría en la tienda real</p>
+      <ol class="mt-3 list-decimal space-y-1 pl-5 text-stone">
+        <li>Llega un correo de confirmación con el detalle del pedido y la factura electrónica.</li>
+        <li>La tienda recibe el aviso del pedido en su celular.</li>
+        {hasCustom && <li>Si pediste algo personalizado, te escriben por WhatsApp para recibir tu foto o logo y mandarte la prueba.</li>}
+        <li>Te escriben por WhatsApp con el número de guía cuando sale el paquete.</li>
+      </ol>
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={`${base}/catalogo/`} class="btn-line">Seguir viendo la demo</a>
+      <a href={waShop(s)} target="_blank" rel="noopener" class="btn-solid">Quiero una tienda así</a>
+    </div>
+    <a href={`${ROOT}/`} class="mt-6 inline-block text-sm underline underline-offset-4">Ver demos de otros negocios</a>
+  </section>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      if (!document.getElementById('info')) return;
+      const o = JSON.parse(sessionStorage.getItem(`demo-order-${document.body.dataset.shop}`) || 'null');
+      if (o) document.getElementById('info')!.textContent = `Número de pedido ${o.n} · Total ${o.total}. No se realizó ningún cobro: es una demostración.`;
+    });
+  </script>
+</Base>

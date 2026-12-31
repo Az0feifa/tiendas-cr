@@ -1,0 +1,159 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { shops, minPrice, maxPrice, waShop, ROOT, type FullShop, type Product } from '../../../shops';
+import { imgUrl, srcset, fmt } from '../../../lib/img';
+export function getStaticPaths() {
+  return shops.flatMap((s) => s.products.map((p) => ({ params: { tienda: s.slug, slug: p.slug }, props: { s, p } })));
+}
+const { s, p } = Astro.props as { s: FullShop; p: Product };
+const base = `${ROOT}/${s.slug}`;
+const col = s.collections.find((c) => c.slug === p.main) ?? s.collections[0];
+const related = s.products.filter((x) => x.slug !== p.slug && (x.main === p.main || x.collections.some((c) => p.collections.includes(c)))).slice(0, 4);
+const url = new URL(`${base}/producto/${p.slug}/`, Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.slug,
+  brand: { '@type': 'Brand', name: p.brand }, category: col.title, description: p.description, image: imgUrl(p.img, 1200),
+  additionalProperty: p.specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })),
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'CRC', lowPrice: minPrice(p), highPrice: maxPrice(p), offerCount: p.options.length,
+    availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url },
+};
+const o0 = p.options[0];
+const third = s.products.find((x) => x.slug !== p.slug && x.main === p.main)?.img ?? s.hero.img;
+const gallery = [p.img, p.img2, third];
+const stockMsg = p.custom ? 'Se hace a tu pedido. Te enviamos una prueba antes de imprimir.' : p.stock > 5 ? 'Disponible, sale hoy si pides antes de las 2 p. m.' : `Quedan ${p.stock} unidades`;
+---
+<Base shop={s} title={`${p.name} ${p.brand}`} description={`${p.name} de ${p.brand}. ${p.description} Desde ${fmt(minPrice(p))}.`} breadcrumbs={[{ name: col.title, href: `/colecciones/${col.slug}/` }, { name: p.name, href: `/producto/${p.slug}/` }]} jsonld={ld}>
+  <section class="container-x pt-6">
+    <nav aria-label="Ruta" class="text-[13px] text-stone"><a href={`${base}/`} class="link-u">Inicio</a> <span aria-hidden="true">/</span> <a href={`${base}/colecciones/${col.slug}/`} class="link-u">{col.title}</a> <span aria-hidden="true">/</span> {p.name}</nav>
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div class="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] sm:mx-0 lg:grid lg:grid-cols-2 lg:gap-3 lg:overflow-visible">
+        {gallery.map((img, i) => (
+          <div class={`relative aspect-[4/5] w-[86%] shrink-0 snap-start overflow-hidden bg-porcelain sm:w-[60%] lg:w-auto ${i === 0 ? 'lg:col-span-2' : ''}`}>
+            <img src={imgUrl(img, 1200, 1500)} srcset={srcset(img, 1.25)} sizes="(min-width:1024px) 55vw, 86vw" alt={i === 0 ? p.name : ''} loading={i === 0 ? 'eager' : 'lazy'} class="h-full w-full object-cover" transition:name={i === 0 ? `img-${p.slug}` : undefined} />
+          </div>
+        ))}
+      </div>
+
+      <div class="lg:sticky lg:top-[132px] lg:self-start">
+        <p class="text-stone">{p.brand}</p>
+        <h1 class="display mt-1 text-5xl leading-[1.02] sm:text-6xl">{p.name}</h1>
+        <p class="mt-3 text-stone">{p.line}</p>
+        <p class="mt-6 flex items-baseline gap-3 text-3xl"><span id="price">{fmt(o0.price)}</span><s id="compare" class="text-lg text-stone">{o0.compareAt ? fmt(o0.compareAt) : ''}</s></p>
+        <p class="mt-1 text-[13px] text-stone">IVA incluido. Paga con tarjeta, SINPE Móvil o en cuotas con tarjetas participantes.</p>
+
+        {p.options.length > 1 && (
+          <fieldset class="mt-8">
+            <legend class="text-sm">{s.product.optionLabel}</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {p.options.map((o, i) => (
+                <label class="cursor-pointer">
+                  <input type="radio" name="opt" value={o.label} data-price={o.price} data-compare={o.compareAt ?? ''} class="peer sr-only" checked={i === 0} />
+                  <span class="block rounded-full border border-mist px-6 py-2.5 transition peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-alabaster peer-focus-visible:outline-2 peer-focus-visible:outline-oxblood">{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        {p.options.length === 1 && <input type="radio" name="opt" value={o0.label} data-price={o0.price} data-compare={o0.compareAt ?? ''} checked hidden />}
+
+        {p.custom && (
+          <div class="mt-8 rounded-2xl border border-mist bg-white p-5">
+            <label for="custom" class="text-sm font-medium">{s.product.customLabel ?? 'Texto para personalizar'}</label>
+            <input id="custom" maxlength="60" class="field mt-2" placeholder="Ej.: Feliz cumpleaños, mamá" />
+            <p class="mt-2 text-[13px] leading-relaxed text-stone">{s.product.customHint}</p>
+          </div>
+        )}
+
+        <p class="mt-6 flex items-center gap-2 text-sm">
+          <span class="relative flex h-2 w-2"><span class={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${p.stock > 5 ? 'bg-emerald-600' : 'bg-oxblood'}`}></span><span class={`relative inline-flex h-2 w-2 rounded-full ${p.stock > 5 ? 'bg-emerald-600' : 'bg-oxblood'}`}></span></span>
+          {stockMsg}
+        </p>
+
+        <div class="mt-6 grid gap-3">
+          <button id="add" class="btn-solid w-full !py-4 text-base" data-base-item={JSON.stringify({ slug: p.slug, name: p.name, brand: p.brand, img: p.img })}><span data-label>Agregar al carrito</span></button>
+          <a href={waShop(s, `(Vi el producto ${p.name} en la demo.)`)} target="_blank" rel="noopener" class="btn-line w-full !py-4 text-base">{s.product.ask}</a>
+        </div>
+
+        <ul class="mt-8 grid grid-cols-3 border-y border-mist text-center text-[13px] text-stone">
+          {s.product.trust.map(([ic, t], i) => <li class={`flex flex-col items-center gap-2 py-5 ${i === 1 ? 'border-x border-mist' : ''}`}><Icon name={ic} class="h-5 w-5 text-espresso" />{t}</li>)}
+        </ul>
+
+        <p class="mt-8 text-lg leading-relaxed text-espresso/80">{p.description}{p.ideal && ` Ideal para: ${p.ideal.charAt(0).toLowerCase() + p.ideal.slice(1)}.`}</p>
+
+        <div class="mt-8 divide-y divide-mist border-y border-mist">
+          {s.product.details.map(([t, d]) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-center justify-between">{t}<span class="plus text-2xl font-light transition duration-500">+</span></summary>
+              <p class="mt-3 text-espresso/75">{d}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-24 bg-porcelain py-20" aria-labelledby="h-pir">
+    <div class="container-x">
+      <h2 id="h-pir" data-reveal class="display text-5xl">{s.product.specsTitle}</h2>
+      {p.layers ? (
+        <ol class="mt-12 grid gap-px overflow-hidden bg-mist md:grid-cols-3">
+          {p.layers.map((l, i) => (
+            <li data-reveal style={`--d:${i * 120}ms`} class="bg-porcelain p-8">
+              <p class="display text-3xl">{l.t}</p>
+              <p class="mt-1 text-sm text-stone">{l.d}</p>
+              <ul class="mt-6 space-y-2 text-lg">{l.n.map((n) => <li>{n}</li>)}</ul>
+              <div class="mt-8 h-1 overflow-hidden rounded-full bg-mist"><div class="h-full rounded-full bg-oxblood" style={`width:${[35, 70, 100][i]}%`}></div></div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <dl class="mt-12 grid gap-px overflow-hidden bg-mist sm:grid-cols-2 lg:grid-cols-3">
+          {p.specs.map(([t, d], i) => (
+            <div data-reveal style={`--d:${(i % 3) * 110}ms`} class="bg-porcelain p-7">
+              <dt class="text-sm text-stone">{t}</dt>
+              <dd class="display mt-2 text-2xl leading-snug" style="text-transform:none">{d}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </section>
+
+  <section class="container-x mt-24" aria-labelledby="h-rel">
+    <h2 id="h-rel" data-reveal class="display text-5xl">{s.product.related}</h2>
+    <div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">{related.map((r) => <ProductCard shop={s} product={r} />)}</div>
+  </section>
+
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-mist bg-alabaster/95 p-3 pr-[88px] backdrop-blur lg:hidden">
+    <button id="add-mobile" class="btn-solid w-full">Agregar · <span id="price-m">{fmt(o0.price)}</span></button>
+  </div>
+
+  <script>
+    import { addItem, fmt } from '../../../scripts/cart';
+    import { openDrawer } from '../../../scripts/ui';
+    document.addEventListener('astro:page-load', () => {
+      const btn = document.getElementById('add');
+      if (!btn || !btn.dataset.baseItem) return;
+      const baseItem = JSON.parse(btn.dataset.baseItem);
+      const current = () => document.querySelector<HTMLInputElement>('input[name=opt]:checked')!;
+      document.querySelectorAll<HTMLInputElement>('input[name=opt]').forEach((i) => i.addEventListener('change', () => {
+        const r = current();
+        document.getElementById('price')!.textContent = fmt(+r.dataset.price!);
+        document.getElementById('price-m')!.textContent = fmt(+r.dataset.price!);
+        document.getElementById('compare')!.textContent = r.dataset.compare ? fmt(+r.dataset.compare) : '';
+      }));
+      const add = () => {
+        const r = current();
+        const note = (document.getElementById('custom') as HTMLInputElement | null)?.value.trim() || undefined;
+        addItem({ ...baseItem, opt: r.value, price: +r.dataset.price!, note });
+        const l = btn.querySelector('[data-label]')!; l.textContent = 'Agregado al carrito';
+        setTimeout(() => { l.textContent = 'Agregar al carrito'; }, 1800);
+        setTimeout(() => openDrawer('cart-drawer'), 300);
+      };
+      btn.addEventListener('click', add);
+      document.getElementById('add-mobile')!.addEventListener('click', add);
+    });
+  </script>
+</Base>

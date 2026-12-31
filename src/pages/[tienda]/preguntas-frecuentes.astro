@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shopPaths, type FullShop } from '../../shops';
+export const getStaticPaths = shopPaths;
+const { s } = Astro.props as { s: FullShop };
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base shop={s} title="Preguntas frecuentes" description={`Respuestas sobre pagos, envíos a todo Costa Rica, cambios y garantía en ${s.name}.`} breadcrumbs={[{ name: 'Preguntas frecuentes', href: '/preguntas-frecuentes/' }]} jsonld={ld}>
+  <section class="container-x max-w-3xl pt-10">
+    <h1 class="display text-5xl">Preguntas frecuentes</h1>
+    <p class="mt-3 text-stone">Si no encuentras tu respuesta, escríbenos y te ayudamos.</p>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {s.faqs.map((f, i) => (
+        <details class="group py-5" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-medium"><h2>{f.q}</h2><span class="ml-4 text-2xl transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-stone">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

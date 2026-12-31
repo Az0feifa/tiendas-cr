@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shopPaths, type FullShop } from '../../shops';
+import { fmt } from '../../lib/img';
+export const getStaticPaths = shopPaths;
+const { s } = Astro.props as { s: FullShop };
+---
+<Base shop={s} title="Envíos, cambios y garantía" description={`Costos y tiempos de envío en Costa Rica, retiro en tienda, cambios y garantía en ${s.name}.`} breadcrumbs={[{ name: 'Envíos', href: '/envios/' }]}>
+  <section class="container-x max-w-3xl pt-10">
+    <h1 class="display text-5xl">Envíos, cambios y garantía</h1>
+    <h2 class="display mt-10 text-3xl">Envíos</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead><tr class="border-b border-espresso text-left"><th class="py-2">Método</th><th>Tiempo</th><th>Costo</th></tr></thead>
+        <tbody class="divide-y divide-mist">
+          {s.shipping.methods.map(([t, d, p]) => <tr><td class="py-3">{t}</td><td>{d}</td><td>{p ? fmt(p) : 'Gratis'}</td></tr>)}
+          <tr><td class="py-3 font-semibold">Compras desde {fmt(s.freeShippingFrom)}</td><td>—</td><td class="font-semibold">Envío gratis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 class="display mt-10 text-3xl">Cambios</h2>
+    <p class="mt-3 text-stone">{s.shipping.changes}</p>
+    <h2 class="display mt-10 text-3xl">{s.shipping.warranty[0]}</h2>
+    <p class="mt-3 text-stone">{s.shipping.warranty[1]}</p>
+  </section>
+</Base>

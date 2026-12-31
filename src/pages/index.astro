@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { shops, ROOT, wa, themeStyle } from '../shops';
+import { imgUrl, srcset } from '../lib/img';
+const ventas = wa('Hola, vi tus demos de tiendas en línea y quisiera una para mi negocio.');
+const title = 'Tiendas en línea para tu negocio en Costa Rica | Demos en vivo';
+const description = 'Demos en vivo de tiendas en línea para repuestos, tecnología, ropa y personalizados, y perfumería: catálogo con filtros, carrito, pago con tarjeta o SINPE Móvil y pedidos por WhatsApp.';
+const canonical = new URL(`${ROOT}/`, Astro.site).href;
+const features: [string, string, string][] = [
+  ['search', 'Catálogo con buscador y filtros', 'Por categoría, marca, talla o precio, como lo busca tu cliente.'],
+  ['bag', 'Carrito y vista rápida', 'El cliente arma su compra sin salir de la página.'],
+  ['card', 'Pago con tarjeta, SINPE o cuotas', 'Checkout con envío por provincia y código de descuento.'],
+  ['whatsapp', 'Botón de WhatsApp en cada producto', 'Te llega el mensaje con el producto ya escrito.'],
+  ['sparkle', 'Recomendador de tres preguntas', 'Ayuda al cliente que no sabe cuál escoger.'],
+  ['gift', 'Colecciones, ofertas y novedades', 'Temporadas y promociones con su propia página.'],
+  ['truck', 'Envíos, cambios y garantía', 'Las reglas claras para que compren sin dudas.'],
+  ['phone', 'Rápida en el celular', 'Hecha primero para teléfono, que es donde compran.'],
+];
+const faqs = [
+  { q: '¿Las tiendas de las demos existen?', a: 'No. Pistón, Voltio, Trama y Velora son marcas ficticias. Sus productos, precios y reseñas son de ejemplo.' },
+  { q: '¿Mi tienda tiene que verse igual?', a: 'No. Se adapta a tu marca, tus colores, tus fotos y tus productos. Las demos muestran lo que se puede hacer.' },
+  { q: '¿Cómo llegan los pedidos?', a: 'Según lo que prefieras: pagados en línea con tarjeta o SINPE Móvil, o como un mensaje de WhatsApp con el pedido ya escrito para que lo confirmes vos.' },
+  { q: '¿Qué necesito para empezar?', a: 'La lista de productos con precios, las fotos que tengás, el logo si ya existe y el número de WhatsApp donde querés recibir los pedidos.' },
+  { q: '¿Tenés un negocio de comida?', a: 'Para restaurantes, sodas, cafeterías y reposterías hay otra serie de demos con menú digital y pedidos por WhatsApp.' },
+];
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', name: 'Demos de tiendas en línea', url: canonical, inLanguage: 'es-CR' },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+] };
+---
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${ROOT}/favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+    <meta name="theme-color" content="#111111" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imgUrl(shops[2].hero.img, 1200, 630)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <style>
+      :root { --color-alabaster: #f6f5f2; --color-espresso: #111111; --color-mist: #dedcd6; --color-stone: #6d6a64; --color-oxblood: #111111; --f-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif; --f-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif; --display-w: 600; --display-ls: -0.035em; }
+      .panel { transition: flex-grow .8s var(--ease-silk); animation: sube 1.1s var(--ease-silk) both calc(var(--i) * 110ms); }
+      @keyframes sube { from { transform: translateY(60px); opacity: 0; } }
+      .panel .foto img { transition: transform 1.6s var(--ease-silk), opacity .6s ease; }
+      .panel:hover .foto img, .panel:focus-visible .foto img { transform: scale(1.07); }
+      .ver-abajo { display: inline-flex; }
+      .velo { display: none; }
+      @media (min-width: 64rem) and (hover: hover) {
+        .ver-abajo { display: none; }
+        .velo { display: grid; background: rgb(0 0 0 / .25); opacity: 0; transition: opacity .35s ease; }
+        .ver { transform: translateY(14px) scale(.94); transition: transform .5s var(--ease-silk); }
+        .panel:hover .velo, .panel:focus-visible .velo { opacity: 1; }
+        .panel:hover .ver, .panel:focus-visible .ver { transform: none; }
+        .panel:hover, .panel:focus-visible { flex-grow: 1.35; }
+      }
+      @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <main>
+      <section class="flex min-h-[100svh] flex-col">
+        <div class="mx-auto grid w-full max-w-[1440px] gap-4 px-5 pb-7 pt-7 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:items-end lg:gap-14 lg:px-12 lg:pb-9">
+          <p class="display text-[22px] lg:self-start">Tiendas&nbsp;en&nbsp;línea</p>
+          <h1 class="display max-w-[20ch] text-[clamp(2.1rem,4.4vw,4.2rem)] leading-[0.98]">Tu tienda en línea, lista para vender por internet</h1>
+          <div class="grid justify-items-start gap-4">
+            <p class="max-w-[34ch] text-lg leading-snug">Catálogo, carrito, pago con tarjeta o SINPE y pedidos por WhatsApp. Escogé un negocio y probá la demo.</p>
+            <a href={ventas} target="_blank" rel="noopener" class="btn bg-black text-white hover:bg-black/75">Quiero una así</a>
+          </div>
+        </div>
+        <nav class="flex flex-1 flex-col lg:flex-row" aria-label="Tiendas de muestra">
+          {shops.map((s, i) => (
+            <a href={`${ROOT}/${s.slug}/`} style={`${themeStyle(s)};--i:${i}`} class="panel group relative block min-h-[260px] flex-1 overflow-hidden bg-espresso text-alabaster focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-champagne sm:min-h-[300px]">
+              <span class="foto absolute inset-0" aria-hidden="true"><img src={imgUrl(s.hero.img, 900, 1200)} srcset={srcset(s.hero.img, 1.33)} sizes="(min-width:64rem) 25vw, 100vw" alt="" class="h-full w-full object-cover opacity-55" loading={i < 2 ? 'eager' : 'lazy'} /></span>
+              <span class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" aria-hidden="true"></span>
+              <span class="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8 lg:p-9">
+                <span class="display logo block text-[clamp(1.4rem,2.2vw,2rem)] opacity-80">{s.logo}</span>
+                <span class="display mt-2 block text-[clamp(1.9rem,3vw,3.2rem)] leading-none">{s.rubro}</span>
+                <span class="mt-3 block max-w-[24ch] text-[17px] leading-snug text-alabaster/85">{s.gancho}</span>
+                <span class="ver-abajo mt-5 w-fit rounded-full bg-alabaster px-5 py-2.5 text-[15px] font-semibold text-espresso">Ver demo</span>
+              </span>
+              <span class="velo absolute inset-0 z-20 place-items-center"><span class="ver rounded-full bg-white px-9 py-4 text-[20px] font-extrabold tracking-tight text-black">Ver demo</span></span>
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <section class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28" aria-labelledby="h-trae">
+        <h2 id="h-trae" class="display max-w-[18ch] text-[clamp(2rem,4.4vw,4rem)] leading-none">Lo que trae cada tienda</h2>
+        <ul class="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-mist sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(([ic, t, d]) => (
+            <li class="bg-alabaster p-7">
+              <Icon name={ic} class="h-6 w-6" />
+              <p class="mt-5 text-lg font-bold leading-snug">{t}</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-stone">{d}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-16 grid gap-4 lg:grid-cols-2">
+          <div class="flex flex-col justify-between gap-6 rounded-[32px] bg-black p-8 text-white sm:p-12">
+            <p class="display max-w-[20ch] text-[clamp(1.6rem,3vw,2.6rem)] leading-tight">¿Tu negocio vende otra cosa? También se adapta.</p>
+            <a href={ventas} target="_blank" rel="noopener" class="btn w-fit bg-[#25D366] text-[#06281a] hover:bg-white"><Icon name="whatsapp" class="h-5 w-5" />Escribir por WhatsApp</a>
+          </div>
+          <div class="flex flex-col justify-between gap-6 rounded-[32px] border border-mist p-8 sm:p-12">
+            <p class="display max-w-[22ch] text-[clamp(1.6rem,3vw,2.6rem)] leading-tight">¿Tenés restaurante, soda o repostería?</p>
+            <p class="max-w-[40ch] text-stone">Mirá las demos de menú digital con pedidos por WhatsApp.</p>
+            <a href="https://az0feifa.github.io/foody/" class="btn-line w-fit">Ver demos de comida</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-mist" aria-labelledby="h-faq">
+        <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:px-12">
+          <h2 id="h-faq" class="display text-[clamp(2rem,4vw,3.4rem)] leading-none">Lo que suelen preguntar</h2>
+          <div class="divide-y divide-mist border-y border-mist">
+            {faqs.map((f) => (
+              <details class="group py-5">
+                <summary class="flex cursor-pointer items-center justify-between gap-6 text-lg font-semibold">{f.q}<span class="plus text-2xl font-light transition duration-500">+</span></summary>
+                <p class="mt-3 leading-relaxed text-stone">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-mist">
+      <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 text-sm text-stone sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+        <p>Demos de tiendas en línea para negocios de Costa Rica. Marcas, productos y precios de ejemplo.</p>
+        <a href={ventas} target="_blank" rel="noopener" class="underline underline-offset-4">Escribir por WhatsApp</a>
+      </div>
+    </footer>
+    <a href={ventas} target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgb(0_0_0/.45)]" aria-label="Escribir por WhatsApp"><Icon name="whatsapp" class="h-7 w-7" /></a>
+  </body>
+</html>
