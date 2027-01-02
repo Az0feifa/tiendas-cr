@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import SomiCredito from '../components/SomiCredito.astro';
 import { shops, ROOT, wa, themeStyle } from '../shops';
 import { imgUrl, srcset } from '../lib/img';
 const ventas = wa('Hola, vi tus demos de tiendas en línea y quisiera una para mi negocio.');
@@ -37,7 +38,9 @@ const ld = { '@context': 'https://schema.org', '@graph': [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={`${ROOT}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${ROOT}/favicon.ico?v=somi`} sizes="32x32" />
+    <link rel="icon" href={`${ROOT}/favicon.svg?v=somi`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${ROOT}/apple-touch-icon.png?v=somi`} />
     <link rel="preconnect" href="https://images.pexels.com" crossorigin />
     <meta name="theme-color" content="#111111" />
     <meta property="og:type" content="website" />
@@ -141,6 +144,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
     <footer class="border-t border-mist">
       <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 text-sm text-stone sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>Demos de tiendas en línea para negocios de Costa Rica. Marcas, productos y precios de ejemplo.</p>
+        <SomiCredito />
         <a href={ventas} target="_blank" rel="noopener" class="underline underline-offset-4">Escribir por WhatsApp</a>
       </div>
     </footer>
